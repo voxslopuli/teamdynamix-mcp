@@ -1,6 +1,6 @@
 {
   "name": "@voxslopuli/teamdynamix-mcp",
-  "version": "0.5.10",
+  "version": "0.5.11",
   "private": false,
   "description": "A production-ready TypeScript MCP server for TeamDynamix",
   "keywords": [

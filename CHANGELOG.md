@@ -1,3 +1,11 @@
+## v0.5.11 - 2026-12-21
+
+- feat: ticket attachment support on the `teamdynamix_tickets` gateway — `get_ticket_attachments` lists a ticket's attachment metadata and `download_ticket_attachment` verifies the attachment belongs to the ticket and returns metadata plus base64 `contentBase64`
+- feat: upgrade SDK dependency to `@voxslopuli/teamdynamix-ts@0.4.0` (`client.attachments` helpers, binary-safe content download)
+- docs: tool catalog, ticket how-to, payload schema reference, skill, and agent prompt updated for the attachment actions
+
+**Full Changelog**: https://github.com/voxslopuli/teamdynamix-mcp/compare/v0.5.10...v0.5.11
+
 ## v0.5.10 - 2026-11-20
 
 - docs: full tool-catalog refresh — `docs/reference/tools.md` and the agent skill catalog now cover all 82 tools (11 gateways, 58 standalone, 7 watch, 3 bulk) including the combined `get_ticket` read, project `app_id` requirements, and surface corrections from #18–#23
