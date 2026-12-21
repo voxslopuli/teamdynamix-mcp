@@ -9,7 +9,8 @@ A TypeScript [Model Context Protocol](https://modelcontextprotocol.io/) (MCP) se
 - **11 domain gateway tools** routing validated actions across discovery, tickets,
   relationships, KB, assets, CMDB, people, services, projects, time, and reference data
 - **52 standalone tools** plus the gateways — including a combined `get_ticket` read
-  (ticket + feed inlined, `include_feed: false` opt-out) and SDK-backed people/KB searches
+  (ticket + feed inlined, `include_feed: false` opt-out), ticket attachment listing/download
+  (`get_ticket_attachments`, `download_ticket_attachment`), and SDK-backed people/KB searches
 - **Bulk tools**: `bulk_get_tickets` (parallel ticket+feed reads), `bulk_update_tickets`
   (sequential writes under the write gate), `bulk_add_users_to_group` — all capped at 25
   items with per-item error isolation

@@ -127,6 +127,33 @@ export class UnifiedTeamDynamixClient {
     return { ticket, feed };
   }
   //
+  // Attachments
+  //
+  getTicketAttachments(appId: number, ticketId: number): Promise<readonly unknown[]> {
+    return this.sdk().then(s => s.attachments.listTicketAttachments({ appId, ticketId })) as Promise<
+      readonly unknown[]
+    >;
+  }
+  getAttachmentContentBase64(attachmentId: string): Promise<string> {
+    return this.sdk().then(s => s.attachments.getAttachmentContentBase64({ attachmentId }));
+  }
+  async getTicketAttachmentContent(
+    appId: number,
+    ticketId: number,
+    attachmentId: string,
+  ): Promise<{ attachment: Record<string, unknown>; contentBase64: string }> {
+    const attachments = await this.getTicketAttachments(appId, ticketId);
+    const match = attachments
+      .filter((item): item is Record<string, unknown> => typeof item === 'object' && item !== null)
+      .find(item => String(item['ID'] ?? '').toLowerCase() === attachmentId.toLowerCase());
+    if (!match) {
+      throw new Error(`Attachment ${attachmentId} was not found on ticket ${ticketId}.`);
+    }
+    const contentBase64 = await this.getAttachmentContentBase64(attachmentId);
+    return { attachment: match, contentBase64 };
+  }
+
+  //
   // Bulk
   //
   static readonly BULK_CAP = 25;

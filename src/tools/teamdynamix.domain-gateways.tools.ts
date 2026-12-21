@@ -53,6 +53,8 @@ const teamdynamixTicketActionSchema = z.enum([
   'update_ticket',
   'add_ticket_comment',
   'get_ticket_feed',
+  'get_ticket_attachments',
+  'download_ticket_attachment',
 ]);
 
 const teamdynamixTicketRelationshipActionSchema = z.enum([
@@ -454,6 +456,50 @@ function registerTeamDynamixTicketsGateway(server: McpServer): void {
             const feed = await client.getTicketFeed(parsed.app_id, parsed.ticket_id);
             return toSuccessResponse(
               { appId: parsed.app_id, ticketId: parsed.ticket_id, entries: feed },
+              response_format,
+            );
+          }
+          case 'get_ticket_attachments': {
+            const parsed = parsePayload(
+              z.object({ app_id: TeamDynamixAppIdSchema, ticket_id: z.number().int().positive() }),
+              payload,
+              action,
+            );
+            const attachments = await client.getTicketAttachments(parsed.app_id, parsed.ticket_id);
+            return toSuccessResponse(
+              {
+                appId: parsed.app_id,
+                ticketId: parsed.ticket_id,
+                count: attachments.length,
+                attachments,
+              },
+              response_format,
+            );
+          }
+          case 'download_ticket_attachment': {
+            const parsed = parsePayload(
+              z.object({
+                app_id: TeamDynamixAppIdSchema,
+                ticket_id: z.number().int().positive(),
+                attachment_id: TeamDynamixGuidSchema,
+              }),
+              payload,
+              action,
+            );
+            const result = await client.getTicketAttachmentContent(
+              parsed.app_id,
+              parsed.ticket_id,
+              parsed.attachment_id,
+            );
+            return toSuccessResponse(
+              {
+                appId: parsed.app_id,
+                ticketId: parsed.ticket_id,
+                attachmentId: parsed.attachment_id,
+                attachment: result.attachment,
+                encoding: 'base64',
+                contentBase64: result.contentBase64,
+              },
               response_format,
             );
           }

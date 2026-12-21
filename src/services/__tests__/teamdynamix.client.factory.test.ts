@@ -112,6 +112,12 @@ vi.mock('../../client/sdk-client.factory.js', () => ({
       findUserByEmail: vi.fn().mockResolvedValue({ UID: 'abc' }),
       resolveTicketLookupContext: vi.fn().mockResolvedValue({ statuses: [], priorities: [], types: [] }),
     },
+    attachments: {
+      listTicketAttachments: vi
+        .fn()
+        .mockResolvedValue([{ ID: '3f2504e0-4f89-11d3-9a0c-0305e82c3301', Name: 'screenshot.png', Size: 1234 }]),
+      getAttachmentContentBase64: vi.fn().mockResolvedValue('aGVsbG8='),
+    },
   }),
 }));
 
@@ -305,6 +311,29 @@ describe('UnifiedTeamDynamixClient', () => {
     it('addTicketComment', async () => {
       const entry = await client.addTicketComment(42, 1, 'Fixed.');
       expect(entry).toHaveProperty('Body', 'Fixed.');
+    });
+
+    describe('attachments', () => {
+      const ATTACHMENT_ID = '3f2504e0-4f89-11d3-9a0c-0305e82c3301';
+
+      it('getTicketAttachments delegates to the SDK attachments domain', async () => {
+        const attachments = await client.getTicketAttachments(42, 9001);
+        expect(attachments).toHaveLength(1);
+        const sdk = await createMcpSdkClient(baseConfig);
+        expect(sdk.attachments.listTicketAttachments).toHaveBeenCalledWith({ appId: 42, ticketId: 9001 });
+      });
+
+      it('getTicketAttachmentContent returns attachment metadata with base64 content', async () => {
+        const result = await client.getTicketAttachmentContent(42, 9001, ATTACHMENT_ID);
+        expect(result.attachment).toMatchObject({ Name: 'screenshot.png' });
+        expect(result.contentBase64).toBe('aGVsbG8=');
+      });
+
+      it('getTicketAttachmentContent rejects attachments not present on the ticket', async () => {
+        await expect(
+          client.getTicketAttachmentContent(42, 9001, '00000000-0000-4000-8000-000000000000'),
+        ).rejects.toThrow(/not found on ticket/);
+      });
     });
   });
 

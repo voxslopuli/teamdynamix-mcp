@@ -23,6 +23,9 @@ You need to create, inspect, search, or update TeamDynamix tickets from an MCP c
    - `teamdynamix_tickets` with `action: "update_ticket"`
 6. Add comment
    - `teamdynamix_tickets` with `action: "add_ticket_comment"`
+7. Fetch attachments
+   - `teamdynamix_tickets` with `action: "get_ticket_attachments"` (`payload: { app_id, ticket_id }`)
+   - `teamdynamix_tickets` with `action: "download_ticket_attachment"` (`payload: { app_id, ticket_id, attachment_id }`) returns metadata + base64 `contentBase64`
 
 ## Notes
 

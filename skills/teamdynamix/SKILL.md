@@ -23,7 +23,7 @@ read-before-write).
 ## When to Use
 
 - User asks about TeamDynamix / TDX / ITSM operations.
-- User needs ticket updates, comments, tasks, contacts, or asset links.
+- User needs ticket updates, comments, tasks, contacts, attachments, or asset links.
 - User needs KB search/read/write operations.
 - User needs CI/CMDB lookups or relationships.
 - User needs project issues/risks or time entry/time type lookups.
@@ -110,6 +110,7 @@ TeamDynamix workflows.
   ticket 12345."
 - "Create a KB draft for VPN timeout troubleshooting under the Networking category."
 - "Link asset 456 to ticket 12345 and then verify the ticket asset list."
+- "List the attachments on ticket 12345 and download the screenshot."
 - "Create a project issue for migration delay risk and assign it to the PM."
 - "Show my time entries between 2026-04-01 and 2026-04-15."
 

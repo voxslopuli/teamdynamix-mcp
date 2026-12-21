@@ -309,3 +309,27 @@ The `KbArticleUpdateSchema` is used to update a knowledge base article.
 - **Review for Clarity**: Ensure the documentation is clear, concise, and free of jargon.
 - **Validate Examples**: Test all examples to ensure they work as intended.
 - **Address Feedback**: Incorporate feedback from stakeholders to refine the documentation.
+
+
+## Ticket Attachment Actions
+
+### `get_ticket_attachments` (`teamdynamix_tickets`)
+
+| Field | Type | Description | Required |
+| --- | --- | --- | --- |
+| `action` | string | `"get_ticket_attachments"` | Yes |
+| `payload.app_id` | number | TeamDynamix application ID. | Yes |
+| `payload.ticket_id` | number | Ticket ID. | Yes |
+
+Returns `{ appId, ticketId, count, attachments }`.
+
+### `download_ticket_attachment` (`teamdynamix_tickets`)
+
+| Field | Type | Description | Required |
+| --- | --- | --- | --- |
+| `action` | string | `"download_ticket_attachment"` | Yes |
+| `payload.app_id` | number | TeamDynamix application ID. | Yes |
+| `payload.ticket_id` | number | Ticket ID. | Yes |
+| `payload.attachment_id` | string (UUID) | Attachment GUID from `get_ticket_attachments`. | Yes |
+
+Verifies the attachment belongs to the ticket, then returns `{ appId, ticketId, attachmentId, attachment, encoding: "base64", contentBase64 }`.

@@ -7,7 +7,7 @@ named arguments. This file is kept in sync with the registered surface by
 ## Gateway tools (11)
 
 - `teamdynamix_discovery` — `server_status`, `get_current_user`, `list_applications`
-- `teamdynamix_tickets` — `get_ticket` (feed inlined as a `feed` subfield; `include_feed: false` skips that read), `search_tickets` (server-supported filters only; `GroupIDs` filters client-side), `create_ticket` (write), `update_ticket` (write), `add_ticket_comment` (write), `get_ticket_feed`
+- `teamdynamix_tickets` — `get_ticket` (feed inlined as a `feed` subfield; `include_feed: false` skips that read), `search_tickets` (server-supported filters only; `GroupIDs` filters client-side), `create_ticket` (write), `update_ticket` (write), `add_ticket_comment` (write), `get_ticket_feed`, `get_ticket_attachments` (`{ app_id, ticket_id }` → metadata list), `download_ticket_attachment` (`{ app_id, ticket_id, attachment_id }` → verified ticket attachment metadata + base64 `contentBase64`)
 - `teamdynamix_ticket_relationships` — `get_ticket_tasks`, `create_ticket_task` (write), `list_ticket_assets`, `add_ticket_asset` (write), `remove_ticket_asset` (destructive), `get_ticket_contacts`, `add_ticket_contact` (write), `remove_ticket_contact` (destructive)
 - `teamdynamix_people` — `get_user`, `search_users` (POST /api/people/search, full UserSearch passthrough), `get_group`, `search_groups`, `get_group_members`
 - `teamdynamix_knowledge_base` — `get_kb_article`, `search_kb_articles`, `list_kb_categories`, `create_kb_article` (write), `update_kb_article` (write)

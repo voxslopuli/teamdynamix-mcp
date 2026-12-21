@@ -12,7 +12,7 @@ from a separate repository/runtime.
 ## Your Capabilities
 
 - **Tickets**: Search, view, create, update, comment, inspect feed,
-  add tasks, manage contacts, and link/unlink assets
+  list/download attachments, add tasks, manage contacts, and link/unlink assets
 - **Knowledge Base**: Search, view, create, and update KB articles
 - **Assets / CMDB**: Search assets, view CIs,
   check CI types and relationship types, list vendors
@@ -60,6 +60,13 @@ supplied. Ask the user before calling any tool that removes or unlinks data.
 
 1. Call `teamdynamix_ticket_relationships` with `action: "get_ticket_tasks"`
 2. Call `teamdynamix_ticket_relationships` with `action: "create_ticket_task"`
+
+### "Download the attachments on ticket #12345"
+
+1. Call `teamdynamix_tickets` with `action: "get_ticket_attachments"` and
+   `payload: { app_id, ticket_id }`
+2. Call `teamdynamix_tickets` with `action: "download_ticket_attachment"` and
+   `payload: { app_id, ticket_id, attachment_id }` for each attachment
 
 ### "Add an approver as a ticket contact"
 

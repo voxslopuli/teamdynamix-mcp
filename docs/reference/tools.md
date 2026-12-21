@@ -15,7 +15,7 @@ Current TeamDynamix MCP tool catalog. Regenerated against the registered surface
 | Tool | Type |
 | --- | --- |
 | `teamdynamix_discovery` | mixed (read actions) |
-| `teamdynamix_tickets` | mixed (read/write actions) |
+| `teamdynamix_tickets` | mixed (read/write actions; includes `get_ticket_attachments`, `download_ticket_attachment`) |
 | `teamdynamix_ticket_relationships` | mixed (read/write/destructive actions) |
 | `teamdynamix_people` | mixed (read actions) |
 | `teamdynamix_knowledge_base` | mixed (read/write actions) |
@@ -25,6 +25,13 @@ Current TeamDynamix MCP tool catalog. Regenerated against the registered surface
 | `teamdynamix_projects` | mixed (read/write actions) |
 | `teamdynamix_time` | mixed (read actions) |
 | `teamdynamix_reference_data` | mixed (read actions) |
+
+### Ticket attachment actions (`teamdynamix_tickets`)
+
+| Action | Type | Payload | Notes |
+| --- | --- | --- | --- |
+| `get_ticket_attachments` | read | `{ app_id, ticket_id }` | Lists attachment metadata from the ticket's `Attachments` array. |
+| `download_ticket_attachment` | read | `{ app_id, ticket_id, attachment_id }` | Verifies the attachment belongs to the ticket, then returns metadata plus base64 `contentBase64` (`encoding: "base64"`). |
 
 ## Standalone tools (53)
 

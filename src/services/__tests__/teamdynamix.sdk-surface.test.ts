@@ -39,6 +39,8 @@ const usedSdkMethods: Array<[keyof ReturnType<typeof createTeamDynamixSdk> | str
   ['tickets', 'createTicket'],
   ['tickets', 'updateTicket'],
   ['tickets', 'addTicketComment'],
+  ['attachments', 'listTicketAttachments'],
+  ['attachments', 'getAttachmentContentBase64'],
   // ticketRelationships
   ['ticketRelationships', 'appIdTicketsTicketIdTasks'],
   ['ticketRelationships', 'appIdTicketsIdAssets'],
